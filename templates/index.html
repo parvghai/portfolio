@@ -1,23 +1,467 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Parv's Terminal Portfolio</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
-<body>
-<div id="floating-header">
-   Welcome to Parv Ghai's Interactive Portfolio — type a 'hi' below!
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Parv Ghai — Cloud Engineer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050505;color:#f3f4f3;font:clamp(14px,1.22vw,19px)/1.5 Consolas,'Courier New',monospace;overflow:hidden}button,input,a{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:none}button,a{cursor:pointer;transition:color .2s,text-shadow .2s}button:hover,a:hover,.on{color:#a0f2bd;text-shadow:0 0 12px #71efad60}button:focus-visible,a:focus-visible{outline:1px solid #a0f2bd;outline-offset:4px}canvas{position:absolute;inset:0;pointer-events:none}#screen{height:100vh;height:100dvh;position:relative;isolation:isolate;overflow:hidden}header,footer{position:absolute;left:2.7%;right:2.7%;display:flex;justify-content:space-between;align-items:center;z-index:3;letter-spacing:.03em}header{top:3.1%}footer{bottom:3.1%;font-size:.89em}header div{display:flex;align-items:center;gap:1em;color:#919591}#brand{letter-spacing:.06em}#brand:after{content:'';display:inline-block;background:#9bffbc;box-shadow:0 0 10px #60ed98;width:5px;height:5px;border-radius:50%;margin:0 0 3px 11px}header .on{color:white;text-shadow:none}#next{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}main{position:absolute;left:50%;transform:translateX(-50%);bottom:15%;width:min(740px,59%)}h1,h2,p{margin:0}h1{text-align:center;font-size:clamp(20px,1.8vw,33px);font-weight:400;letter-spacing:.17em;text-shadow:0 0 17px #d9ffde33}#info{margin-bottom:clamp(22px,5vh,65px);text-align:center}form{display:flex;align-items:center;border-bottom:1px solid #747874;padding:.65em 0;gap:.85em}form:focus-within{border-color:#8beba7}label{color:#90e8ac;cursor:text}input{min-width:0;flex:1;outline:none;caret-color:#a5f8be}input::placeholder{color:#b1b5b2}#send{color:#909690;font-size:1.12em}nav{display:flex;justify-content:space-between;gap:.3em;padding-top:1em}nav button{padding:.15em .35em}#status{position:absolute;top:104%;width:100%;text-align:center;color:#c2d8ca;font-size:.86em}h2{letter-spacing:.09em;font-size:1.38em;font-weight:400;margin-bottom:.5em}p{color:#d3d6d4;line-height:1.65}article a{color:#a8e6ba}article a:hover{text-decoration:underline}article a+ a{margin-left:1em}body.detail main{bottom:12%}body.detail #info{margin-bottom:2.6vh;font-size:.94em;max-height:37dvh;overflow:auto;scrollbar-width:thin}article+article{margin-top:2em}#classic{position:absolute;inset:11% 0 10%;padding:0 max(6vw,(100vw - 750px)/2) 6vh;overflow:auto;scrollbar-width:thin}#classic h1{text-align:left;margin-bottom:1.5em}#classic h2{color:#f1f3f1}#classic article{border-top:1px solid #303330;padding-top:1em}body.simple canvas,body.simple main,body.simple #motion,body.simple #next{display:none}#motion{font-size:.85em;min-width:1.6em;color:#a7b0aa}.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:850px){main{width:83%}header,footer{left:5%;right:5%}}
+@media(max-width:650px){header,footer{font-size:12px}header div{gap:.65em}main{width:89%;bottom:14%}nav{display:grid;grid-template-columns:repeat(3,1fr);row-gap:8px;padding-top:.7em}nav button{padding:.55em 0}#next{font-size:11px}form{gap:.55em}#info{margin-bottom:3vh}body.detail main{bottom:11%}body.detail #info{max-height:36dvh}article a{display:inline-block}article a+ a{margin:0 .4em}#brand:after{margin-left:5px}h1{font-size:19px}#status{font-size:12px}}
+@media(max-height:550px){header,footer{font-size:11px}#info,body.detail #info{margin-bottom:6px;max-height:32dvh}main,body.detail main{bottom:16%;font-size:13px}nav{padding-top:4px;row-gap:0}nav button{padding:.2em}form{padding:.3em}h1{font-size:16px}#status{top:100%}}
+@media(min-width:651px) and (max-aspect-ratio: 86/100){main{bottom:18%}#info{margin-bottom:3.5vh}body{font-size:16px}}
+@media(max-width:365px){ #next{font-size:9px}header div{gap:5px}form{font-size:12px}}
+footer a{margin-left:auto}#next{position:static;transform:none}
+@media(max-width:650px){footer{bottom:1.6%}body.detail main{bottom:14%}}
+@media(max-height:550px){body.detail main{bottom:16%}}
+#status:not(:empty){position:relative;top:auto;margin:5px auto 0;font-size:.8em}main:has(#status:not(:empty)) #info{margin-bottom:1vh}#pet{position:absolute;z-index:2;touch-action:none;cursor:grab;user-select:none;-webkit-tap-highlight-color:transparent;border-radius:32%}
+#pet:active{cursor:grabbing}body.simple #pet{display:none}
+#pet:hover:after,#pet:focus-visible:after{content:"pet me";position:absolute;top:0;left:50%;transform:translate(-50%,-85%);white-space:nowrap;font-size:11px;color:#a0f2bd;background:#090909c9;border-radius:5px;padding:1px 5px}
+#pet.happy:after{display:none}
+/* Reserve a separate walking lane, including the minimum 44px touch target. */
+main{z-index:3;bottom:max(15%,66px)}
+body.detail main{bottom:max(13.6%,66px)}
+@media(max-width:650px){
+ main,body.detail main{bottom:max(15%,76px)}
+}
+@media(min-width:651px) and (max-aspect-ratio:86/100){main{bottom:18%}}
+@media(max-height:820px){ #pet:hover:after,#pet:focus-visible:after{display:none}}
+</style>
+<div id="screen">
+<canvas aria-hidden="true"></canvas>
+<header><button id="brand" aria-label="Parv Ghai home, replay intro">&gt;_ parv.dev</button><div><button id="terminal" class="on">Terminal</button>/<button id="mode">Classic</button><button id="motion" title="Pause animation" aria-label="Pause animation">Ⅱ</button></div></header>
+<main><div id="info" aria-live="polite"></div>
+<form><label for="cmd">parv@portfolio:~$</label><input id="cmd" aria-label="Portfolio command" placeholder="Type a command" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="send" aria-label="Run command" title="Run command or show help">↵</button></form>
+<nav aria-label="Portfolio sections"></nav><div id="status" role="status"></div></main>
+<section id="classic" hidden></section>
+<button id="pet" aria-label="Pet the cat"></button><span class="sr" id="purr" role="status"></span><footer><button id="next">↓ Scroll to explore</button><a href="https://github.com/parvghai" target="_blank" rel="noopener">GitHub ↗</a></footer>
 </div>
-    <div class="terminal">
-        <div id="output" class="output"></div>
-        <div class="input-line">
-            <span class="prompt">➜</span>
-            <input type="text" id="terminal-input" autofocus autocomplete="off" />
-        </div>
-    </div>
-    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
-</body>
-</html>
+<script>
+const $=q=>document.querySelector(q),el=k=>$('#'+k),cmd=el('cmd'),info=el('info'),statusBox=el('status'),canvas=$('canvas'),ctx=canvas.getContext('2d');
+const project=(slug,title)=>'<a target="_blank" rel="noopener" href="https://github.com/parvghai/'+slug+'">'+title+' ↗</a>';
+const sections={
+about:['About me','I’m Parv Ghai, a cloud engineer based in Jaipur, India. I build backend services, automate infrastructure with Python and experiment with local AI.'],
+skills:['Skills','Python · Java · JavaScript · Flask · Spring Boot<br>Docker · Kubernetes · Google Cloud · REST APIs<br>SQLite · MongoDB · MySQL'],
+projects:['Projects',project('Chat-IDE','Chat IDE')+' · A Python IDE for Windows<br>'+project('Vinyl_studio','Vinyl Studio')+' · AI music and MIDI composition<br>'+project('ollama-simple-ui','Ollama UI')+' · Local chat with Flask'],
+experience:['Experience','Oracle Health · Cloud Engineer Intern · 2024–present<br>Windows, Citrix, monitoring and Python automation.<br>Gaming on Phone · Content Creator · 2020–2024'],
+resume:['Résumé','<a href="/static/resume/Parv_Ghai_Resume.pdf" target="_blank" rel="noopener">View PDF ↗</a><a href="/static/resume/Parv_Ghai_Resume.pdf" download>Download PDF ↓</a>'],
+contact:['Contact','<a href="mailto:ghaiparv@gmail.com">ghaiparv@gmail.com ↗</a> <a href="tel:+917878820213">+91 78788 20213 ↗</a>']};
+const names=['home',...Object.keys(sections)],article=k=>'<article><h2>'+sections[k][0]+'</h2><p>'+sections[k][1]+'</p></article>';
+el('classic').innerHTML='<h1>Parv Ghai · Cloud Engineer</h1>'+names.slice(1).map(article).join('');
+for(const k of names.slice(1)){let b=document.createElement('button');b.textContent=k;b.onclick=()=>go(k);$('nav').append(b)}
+let current='home',simple=false,paused=new URLSearchParams(location.search).get('motion')!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+
+function go(k,explode=false){
+simple=k==='classic';document.body.classList.toggle('simple',simple);el('classic').hidden=!simple;el('mode').classList.toggle('on',simple);el('terminal').classList.toggle('on',!simple);statusBox.textContent='';cmd.value='';
+if(simple){el('classic').scrollTop=0;return}
+current=k;document.body.classList.toggle('detail',k!=='home');info.innerHTML=k==='home'?'<h1><span class="sr">Parv Ghai, </span>Cloud Engineer</h1>':article(k);info.scrollTop=0;
+for(let b of $('nav').children)b.classList.toggle('on',b.textContent===k);
+el('next').textContent=k==='home'?'↓ Scroll to explore':k==='contact'?'↑ Back to start':'↓ '+names[names.indexOf(k)+1];
+rebuild(explode);if(!paused)info.animate([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:420})}
+el('brand').onclick=()=>go('home',true);el('mode').onclick=()=>go('classic');el('terminal').onclick=()=>go('home');
+function syncMotion(){const b=el('motion');b.textContent=paused?'▷':'Ⅱ';b.title=paused?'Play animation':'Pause animation';b.setAttribute('aria-label',b.title)}
+syncMotion();el('motion').onclick=()=>{paused=!paused;syncMotion();draw(performance.now(),true)};
+let historyList=[],pos=0;
+$('form').onsubmit=e=>{e.preventDefault();let k=cmd.value.trim().toLowerCase()||'help';historyList.push(k);pos=historyList.length;cmd.value='';k=Object.assign(Object.create(null),{parv:'about','about me':'about',hi:'about',project:'projects',terminal:'home'})[k]||k;
+if(names.includes(k)||k==='classic'||k==='clear'){if(innerWidth<680)cmd.blur();go(k==='clear'?'home':k,k==='clear');return}
+statusBox.textContent=k==='help'?'Choose a shortcut above or type home, clear or classic.':'Unknown command. Type help for options.'};
+cmd.onkeydown=e=>{if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();pos=Math.min(historyList.length,Math.max(0,pos+(e.key==='ArrowUp'?-1:1)));cmd.value=historyList[pos]||''}if(e.key==='Tab'&&cmd.value){let k=[...names,'classic','clear','help'].find(k=>k.startsWith(cmd.value.toLowerCase())&&k!==cmd.value);if(k){e.preventDefault();cmd.value=k}}};
+function step(dir){if(!simple)go(names[(names.indexOf(current)+dir+names.length)%names.length])}
+el('next').onclick=()=>step(1);
+window.onkeydown=e=>{if(e.key==='Escape'){cmd.blur();tracked=null;trail=[];go('home')}else if(!simple&&e.target!==cmd&&!e.metaKey&&!e.ctrlKey&&!e.altKey){if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();step(e.key==='ArrowDown'?1:-1)}else if(/^[a-z]$/i.test(e.key))cmd.focus()}};
+let lock=0,amount=0,lastWheel=0,touchY;
+window.addEventListener('wheel',e=>{if(simple||e.ctrlKey||info.contains(e.target)&&info.scrollHeight>info.clientHeight)return;let t=performance.now();if(t-lastWheel>160)amount=0;lastWheel=t;if(t<lock)return;amount+=e.deltaY*(e.deltaMode?20:1);if(Math.abs(amount)>42){step(Math.sign(amount));amount=0;lock=t+850}},{passive:true});
+window.ontouchstart=e=>{touchY=e.target===pet||info.contains(e.target)&&info.scrollHeight>info.clientHeight?null:e.touches[0].clientY};window.ontouchend=e=>{let dy=touchY-e.changedTouches[0].clientY;if(touchY!==null&&Math.abs(dy)>52)step(Math.sign(dy));pointer.x=-999};
+</script>
+<script>
+const pointer={x:-999,y:-999};window.onpointermove=e=>{pointer.x=e.clientX;pointer.y=e.clientY};document.onpointerleave=()=>pointer.x=-999;
+const sprite=document.createElement('canvas'),s=sprite.getContext('2d'),chars='01#10+01:*%/{}><=x1.:;~-+i|ctuxanowmW8#%@';sprite.width=chars.length*40;sprite.height=80;
+s.textAlign='center';s.textBaseline='middle';s.font='bold 24px Consolas, monospace';
+for(let j=0;j<2;j++)for(let i=0;i<chars.length;i++){s.shadowBlur=j?8:4;s.shadowColor=j?'#47d786':'#dddddd';s.fillStyle=j?'#72f59d':'#f2f3f2';s.fillText(chars[i],20+i*40,21+j*40)}
+let W,H,dpr,particles=[],tracked=null,trail=[],startTime,blast,lastFrame=0,center,extent,unit;
+const rnd=Math.random,range=()=>rnd()*2-1;
+function targets(){
+let mask=document.createElement('canvas'),m=mask.getContext('2d'),home=current==='home',stack=home&&W/H<.86&&H>550;
+let top=info.getBoundingClientRect().top,space=Math.max(40,top-H*.1);
+center=H*.095+space*(home?.56:.52);extent=Math.min(space*.64,W*.57);
+let w=home?Math.min(W*.88,space*(stack?1.49:4.65)):extent*1.35;
+let h=home?Math.min(space*.66,w*(stack?.548:.126)):extent;
+mask.width=Math.ceil(w);mask.height=Math.ceil(h);m.fillStyle=m.strokeStyle='white';
+
+// Custom 100-unit lettering. Angled terminals and the open A echo the section symbols.
+const ink='#fff',mint='#00ff60';
+function fill(d,color=ink){m.fillStyle=color;m.fill(new Path2D(d),'evenodd')}
+function line(d,width=8,color=ink){m.strokeStyle=color;m.lineWidth=width;m.lineJoin='round';m.lineCap='round';m.stroke(new Path2D(d))}
+function dot(x,y,r,color=mint){m.fillStyle=color;m.beginPath();m.arc(x,y,r,0,Math.PI*2);m.fill()}
+const letters={
+P:'M0 100V0H63Q91 0 91 29V38Q91 68 61 68H26V85L10 100Z M26 22V46H56Q65 46 65 34Q65 22 56 22Z',
+A:'M0 100L41 0H72L110 100H81L56 28L29 100Z M46 80L54 59H78L85 80Z',
+R:'M0 100V0H64Q92 0 92 30V36Q92 57 70 63L99 100H67L35 47H56Q66 47 66 34Q66 22 56 22H26V100Z',
+V:'M0 0H29L54 72L80 0H109L69 100H38Z',
+G:'M98 31H71Q69 21 55 21H44Q26 21 26 40V61Q26 79 44 79H71V63H45L58 43H98V100H39Q0 100 0 62V38Q0 0 39 0H61Q94 0 98 31Z',
+H:'M0 0H26V38H68V0H94V100H68V61H26V100H0Z',
+I:'M0 100V0H27V84L11 100Z'};
+if(home){
+let rows=stack?[[['P',0],['A',94],['R',213],['V',313]],[['G',0],['H',112],['A',215],['I',336],['.',380]]]:[[['P',0],['A',94],['R',213],['V',313],['G',470],['H',582],['A',685],['I',806],['.',850]]];
+rows.forEach((row,i)=>{m.save();m.scale(w/(stack?442:895),h/(stack?228:102));m.translate(16,i*127+1);m.transform(1,0,-.15,1,0,0);
+for(let [letter,x] of row){m.save();m.translate(x,0);if(letter==='.')fill('M0 100V74H26V100Z',mint);else fill(letters[letter]);m.restore()}m.restore()})
+}else{
+m.scale(w/270,h/200);
+if(current==='about')return [];
+if(current==='skills'){
+for(let angle of [0,Math.PI/3,-Math.PI/3]){m.beginPath();m.ellipse(135,100,101,37,angle,0,2*Math.PI);m.lineWidth=6;m.strokeStyle=ink;m.stroke()}
+fill('M135 74Q138 96 160 100Q138 104 135 126Q131 104 110 100Q131 96 135 74',mint);
+dot(217,78,10);dot(95,18,8);
+}
+if(current==='projects'){
+fill('M135 6L238 56L135 106L32 56Z M135 28L77 56L135 84L193 56Z');
+fill('M32 89L56 78L135 116L215 78L238 89L135 140Z',mint);
+fill('M32 121L56 110L135 149L215 110L238 121L135 174Z');
+fill('M126 50L145 50L145 63L126 63Z',mint)
+}
+if(current==='experience'){
+line('M16 158L94 57L124 96 M71 173L169 31L254 158H123',9);
+line('M133 84L157 75L171 93L190 68',7);
+line('M37 178L79 128L94 142',6,mint);
+dot(69,35,19,mint);line('M210 37L227 20M222 49L246 43',5)
+}
+if(current==='resume'){
+line('M63 37V12H167L208 53V187H63V142 M167 12V53H208',8);
+fill('M38 52H143L128 75H38Z');line('M40 95H147M40 115H108',7);
+line('M99 164Q137 105 127 143T147 145Q146 162 178 146',7,mint)
+}
+if(current==='contact'){
+line('M37 76L240 14L179 163L122 112L240 14L92 98Z M92 98L94 153L132 123',8);
+line('M15 154Q41 110 58 128C81 155 23 162 44 182Q62 199 84 172',6,mint);
+dot(15,154,7)
+}
+}
+if(!mask.width||!mask.height)return [];
+let pixels=m.getImageData(0,0,mask.width,mask.height).data,pts=[];
+unit=home?Math.max(3,Math.min(w/(stack?91:187),h/(stack?44:22))):Math.max(1.7,h/66);
+for(let y=1;y<h;y+=unit)for(let x=1;x<w;x+=unit*.82){
+if(pixels[(Math.floor(y)*mask.width+Math.floor(x))*4+3]<100)continue;
+let edge=home?Math.max(0,(y/h-.61)*2.65):0;
+let scatter=edge**3*rnd()**2*.72;
+pts.push({x:W/2-w/2+x+unit*(range()*.08+scatter*range()*4),y:center-h/2+y+unit*(range()*.08+scatter*5),a:(.78+.34*rnd())*(1-.46*scatter),size:unit*(1.66+rnd()*.47),accent:pixels[(Math.floor(y)*mask.width+Math.floor(x))*4]<120||rnd()<.035});
+}
+return pts
+}
+// A permanent population. Shape masks only supply destinations.
+// Monochrome ASCII samples from the supplied photo, with the background excluded.
+const tones='.:;~-+i|ctuxanowmW8#%@',portraitRows=[
+ "                                                                     %mmm|..::",
+ "                                                                uommo|-;|;.-~~~:;-",
+ "                                                               uuctttc-..~.;|c|..:::",
+ "                                                           W@%mau+;cci+i+:i-.|xc~..:::",
+ "                                                         wW@@t;+i:.;++-;;.:+;.imn:.::;;",
+ "                                                       mWwx;.:+i;..;::--;..;;..~nu..::;:",
+ "                                                     amwu;..;-|-;::::::+-:.~c~..:-...::::",
+ "                                                    |ww|..:c+--;;;::::.:it~.:xxtc|+...:::",
+ "                                                   itna..~xat..:;::::::.;c+..~u#@8x~i;:;;:",
+ "                                                   ~taci-aW%o..||..::;;::~~....a%%c.~+:::..",
+ "                                                   uaaxt-oW8a..ta-..:;~~:::::..;uc||-..~i;:",
+ "                                                   xanxc+o8|c.~ou;..:;~;:::::...iw|nw|::;+tu",
+ "                                                   cuoai|ow-+-a#n...-+~:::::::...xx|n:;tt~.;~",
+ "                                                   :.xoi+mWccnWmW;.:|u-::::::-c..+u+u-.:~..:;",
+ "                                                   ..;ci-wm|xxnmm~.i+~...:::.:t;-xai|i|--..::",
+ "                                                   .....:tt..u8ocitwc:.:~:..:.:.:oon+:t|;;;.",
+ "                                                   ....-i||:~oo|uamou:.ic~..;-...|a%t:ix-i+:",
+ "                                                WWn:..conx+~un|:..|mu:..-~..+o+ux~cw~.;:..;~",
+ "                                                .ttc-;xwx-|au:.....c|~;||~..-axtu:::...:.::",
+ "                                                .-c.....~ui~-tax|~.....|nw:..;:......:::::.",
+ "                                                 i8.....+@%a8no88ax+iuat~nocut;...........:",
+ "                                                 +a...-uxaa8WwWWmacccW%xxmmW8Wmwn+...::;i+t",
+ "                                                  |+.~nmoao8Wna88mnxaWWxoWWW8#%@@o;.~8%8@wm",
+ "                                                   tcxwnxuwmWwun88WwwwnnWWWWWWW#8x.t8%8@@@8m",
+ "                                                     txnawmonnacummwoaxmWWWWWWmWmc.n#wo8w#Wo",
+ "                                                     8Wwo8%#88WxoWmwmWW88WWmWWmmo--W%mW%Wmm",
+ "                                                     mWmxnoxciannWW8888888WWWwoooxxW8m8#Wmw",
+ "                                                     nmwxitomwnommwwwWW88mmmwonnnnoWWo8Wwo",
+ "                                                     toauuawmmmmmmwnnwmWWmwooonaaanWmw#Ww",
+ "                                                     +nt-ictunwWWmwnanwmmwooonnnxuo@#m",
+ "                                                     .tai;-+--+ii-+xnowwwwonnoonatnw",
+ "                                                      :maxnnnmWwoownnwwmwooowwwaxua",
+ "                                                      .touxxaomWWWWwowwwwwwmmwoxuwn",
+ "                                                       .|aaxanwmmwwwwoowwwwmmoaxnmu",
+ "                                                       ..xawmmwwmwmmmwwwmwwwoutomx-",
+ "                                                        .uowmmWWW8Wmmwoonxuc|caWmc",
+ "                                                        .inoomWWWWmonxtc|||ctnmWwi",
+ "                                                   .t@@....||iii+~~~~++|cuuxamWwx:",
+ "                                                 .~W#@@-...anxc-:...;|uaanaowmmn+",
+ "                                              ntw##8W#@o...ammoaxaaowmWmwooowmwa~",
+ "                                    8wmmmwmmWmm88WWWmW%%~..tmWmonnnowmwoonnwmmwt.",
+ "                         8oWmmwowooooowwwwwwwwmmmmmmwW%@u...x#8mwonaannnnnommwa-.",
+ "                    amomWmwmmmwwmmmowwmwwwwooaomWWWmmW#@m....##Wmwwnnooooowmwnu..",
+ "                  +oooonooooowoowwwwwwwmwmWmmwwnawmmmW8@@....:W#Wmwwmmmmwwwwnxt.:",
+ "                 .tnowooomwwwwwwwwwoowoowWWWmmmwonommmm@@:.....#8mwwwmmwwwwnxai.u",
+ "                 coawoooowwmmwowwwmwmmwnnwwowwwmmmmmWWW@@i.....;wWwnnnnowwnux-..w",
+ "                .noaWWwwowmWmwwmmmmmWmmoowmwwmmmmmmmWWW%@u......:Wwooowmmnctc...@#",
+ "               .iwonmWwwmommmwoooowwmWWwwwwwomwmmmmmmWm8@n.......imaxnwWo;+xi..|@#mw",
+ "               -nwanmWwowowwmmwmmwwwmmmoooonnwowwwwwmmm8@w...:.;i.-Wnomm|c8a;..o@#won",
+ "               conxnooowwaaomwwmmwowmWmwmwoxxwmmmWmmWWW8@@-..:::~..@%m8x~wn....@@Wwnnom",
+ "              .aoaxowomoonawwwmmmwwwmWmmWmwxxwmmmWmmWWW8@@;..:.....888W........@%monanowm",
+ "              :owaamwomwwmoowwwwoowmmWmmWmmnaommmmmmWWmW#@~..:...;mWmo:.......x@8Wmwowwwonn",
+ "              ~woaawmnmmwWwowmWmmwwmwwowwwwnanowwwwomWWW%@+..:..:@@#W;...::...##8WWmmmwwwooa",
+ "             .xonanwwnnWmwmoomWmmwmmmmwmmWmwoawwmmWmmWWW%@i..:..t@@8i...::...n@#WmmmWWWowmwwon",
+ "             -onanowmoowwowonwmmwwmmmwwmmmmmwnwmmmmmmWWW#@c..:..|@@i...:::...@@8WWwwmWWmwwwwwww",
+ "            .nonnowwwwommooonwmmonowwowmmmmmwnwwwmmwwmmm8@t..:..-@m...:::...-@#WWWmWmmmmmmwwwwwwu",
+ "            :wonnwwowmowwmwwnmWmwwmwwnowwwowwnnwwwwwwmmW#@x..:..|@+..::::...W@8WWmmWWWwwwmwwwwwwwat",
+ "            |naanwwnomnoommonmWWwwmmwommmmmWmoomwmmwwmmW#@a..:..cc...::::..t@%8WWwmWWWmwowmwmmmmmwwx",
+ "           :ananwmwooWoanwmoowmWwwwmwwmmmwwWmoomwmmmwmWW#@n..cc.;...::::...@@#8WWmmmmmmwwmmwmmmmmmwon",
+ "           conawwmmooWmunWWwowmmwwwoowmmwowmmonwwwmmwwmmW@o..;c::::::::...:@%WWWmmWWmowwwmWmmWmmmwwmwm",
+ "           noanommmoomWaxmmmwwmmmmmwnooooowmmonmmmmmwmWW#@w...:::::::::...n@#mwwmmWWmmwowWWmWWWWWmwmwm",
+ "          -nnanwmwwonowotommwwmmmmmwommwwwmmmonmmmmmmmWW#@w..::::::::::..-@%8mWmwwmWmW8WWWmmmmWWWWWWmw8",
+ "          |onanwmmmwwmmWacowwwmmmWWwwmmmwmmmmoowmmmmmmmm#@w..:::::::::...o@#8mmmWWmmW88w8#8WmwmWWWWWmW",
+ "         :annoomWwwowmW8mnuxnwwwwwwnnwwwwmmmmoowmmmwwoww8@o..:::::::::...@@WmmmmWW88W|..;%88WmmWWmW8WW",
+ "         |onaanWWmmwmmmWmwonowomWWmooooonwwwwowwmwmmWwWW#@o..::::::::...i@%WmwomW88Wa.:~+w%WWmWWWmWmWw",
+ "         anannwWWmmowmmmmonnowommmmommwwwmmmwwwwmwmWWwWW%@n..::::::::...%@#mmmmmmWwo;~+tt|W#WmW8WWWWWi",
+ "        innnnnwWWmmwmmmmwnaanoommmwwmmmowmmmwmmwmwmmWwmW%@n..::::::::..c@8WmmmWW8Wwwn++ccin#mwmWWWmWw",
+ "        tnnnnowWmmmmWWWWmwnxnnowwwowwwwwwmmwwmwowwwwmowm8@x..:::::::...%@#WwwmWW88Wctx~i|+c@#WWmwwmwo",
+ "        taanoowWmwwmWWWmmoauonommwowwwonowwoommwwwwmWwmW%@a......:::...@@8mmwwm88#n++ui|c-;%#WWmwmwow",
+ "       |aanowommmoomwmmmmnxuwoommwommwowmmmowmmnnmwmWmmW%@a..nx..::...t@#WmmWmWWWx--.:~+i:.##WWommwmW",
+ "       canowoomWWmwWmmmwoatumowmmwwmmwommmmwmWmonwwmmmmW%@a.+@@..::...%@8mmWWWWW8ac-...;-.-8#WmwmomW",
+ "       xnoowowWWWwmWmWmwwntxwnoownowwwommmwwmmWonwwmwmwm#@a......:...n@%WmmmWWWWWWW#@#Wx|t##8WooanmW",
+ "       nonnnnwWWWwmWWWmwwacamoomwwmmmoowwwowmmWoomwmmmm8@@x.....::...@@#WmmWmmmWmwmWWW88mwmWmnnwnnoo",
+ "      +noowowmWmwnwwwmwWwa|nmwwwwmmmmwwmmmwmmmmnnwwwmmwW%@u..::::...|@#wowmmWwwonannnnoaxanonawmmwwo",
+ "      toooowwWWWmnomwnaooc+nmwwwommmwowwwwommmmwmwoowwom%@t..::::...8@Wnammmmwowoooonooaaoonxwmmwwww",
+ "     -xwoowwwmWWmnnomoowwtiowwonnoowonwwwwwwmmommwooowow#@t..:::...a@#mnwmmmmwwonoooowoannnanmwwoown",
+ "     |ownnowwmmWWwoaowwmwt|mwwwoommwaanoooowmwwmmwooowwm%@c..:::...@@WwoWWWoomwonwooowooonnxmmmonomw",
+ "     coonommwmmmwownxommo||mwwwowmmwoowmwwmwwoowwooowwwm%@|..::...c@#womWWWnomwoowooooannaxoWmoaxaom",
+ "     owonwmmmmmmwmmmoaooactwwwwowmmwoowmommmmwwmWmoowwwm%@i..::...%@WoommWwnowoowwoownnnaauwwmmoaxan",
+ "    aoonnmWmmWmmwmmmmnawwtxwoonnowwwowmwommmmwmmmwonowww#@+..:...o@8mwmmmoowmmwooonownnaaxwWmWmwnttx",
+ "    mooaoWWmWWWmwmmmmwwoncamwwoowwwnnowoowmmwwwwmwwoowww#%-..:...@@mwmWWWowmmwoownnooaaaxoWmmWmwwau",
+ "    onxnWWWwmmwonwmmmownttnwwwowwmmoowmowwwwooowwowwwwwm#%~.....u@8owWWWowwmmoooonnnaaauxmmmWWWowwo",
+ "   mwaxW8Wmowwooowmmwnoatunwwwowwmmowmwowmmwowmmwownwwom8#;....;@%Wwwmmwwwoowoowonnaaaauwwwowwmnwmm",
+ "   unxwWmwoommwoowwwoooxcxnoonaowoonowwwwwwoowwwoowooooomW:....8%mwmmmwowonnnannnnaxxuuwmmwwwmwnwon",
+ "   aaawwwoommmmwwmmmwont|unnonanonaaananoownnooonoooonnoww.....#8oowmooooanaaxanaauuttnwwoomwwonnnn",
+ "   tawwmmwnnaxuuxanonnxctxannnannnnnoonoonnxannaannnannnwo....m8mnnooxaaaxnnaaaxaxx|ianananoooaaaax",
+ "   xowwwoxuxaaxxaaaaxuc|tuxanaannaxanaannnnannnaaaaxuxaana...cWmnoonxxaaxxaxuxxxuucitxaanannaxxxxxa",
+ "   nnaauttxnnnanaaxxuucctuuaaxxaaxxaaxaaaaxaaaaxaaaaxxaxnt...mmnnnaxxxaxuaxuuuuc|i-xxxaaannnaaaaxx",
+ "  |xuttttxaaxutuuutuut||tuuaxuxxxttuxuxaaxuxxaxxxaxxxxxxx|..|woanauxuxxuuxtttc|ii~|uttxaxaaaxxaxuu",
+ "  ixxxxxxxaaaxxaaxxaaui|ttuuuuuxxuuxxuxuuttuuuuuxxxutuuau~.-ooaxuuuttuuttc||ii|ci|tutuxuuuuuuuxuuu",
+ "  txuuuuuc||||ccc||ctc+|ctuuutuuutuuuuuuutuuuuututtcctuxt:.anaxuuuutuutc|i++ittciccccuutuxuuuuutcc",
+ "  ctcctuuuuut||iiiicc+i||cttcctttttttttttcttttttuuucctttc.:aautttttttci++i|ttttc|i+icuttuuuttutcct",
+ " cc|i|ttcttutcc|||||i+i|||ctcccc|ccccctttccttcctttt|ccctc.cutccccccc|++ii|ctttt;-++ictcctttcttt||",
+ " i|ictttccc||ccc|iiiiiiii||c|ccc||cc|c|||||cc||cccc||||ccctcccccc|i+-+||||cc|tc.~iiictcccc||ccc||",
+ " +i|cccc|ii||cc|i++++++iiiii||||i||||||||||||i||||iii||||c|i|||ii+--+||||||||c .~+++ic||||||c||ii",
+ " -i|||i++iiii|i++ii---++++++iiiii||iiiiiiiiiiii|||iii+++ii+i|ii+---ii|i||iiii  .:---iii|||i|||iii",
+ " -+++---+++++++-+i+---+++++++ii++ii+iii++iiii+iiiiii++-++++i++-~~-+iii++++++i  ..~~++++iiiiiii+++",
+ " -+++++++++++++--+-~~---++-++++-+++-++---++++++++++++-~--+++~~~+++++-------++  ..~-+++++++-++----",
+ " ------------------~;~~-------------------------------~~---~;~------~-------;  .:----------------",
+ " ~~---~~~------~~~~~;~~~~~~~-~~~~~~~~~~~~~~~~~~~~~~---:.~~~~~~-~~~~~~~~~~~~~~  .:~~~~~---~---~~~~.",
+ ";;~~~~;;;~~;;~~;;;;;;;;~~;;~~;;~~~;~~~~~~~~;;~~~~~~~~;..:~;~~;;;;;;;~;~~~;;;~~ .;~~~~~~~~~~~~~~;;.",
+ ":;;;;;;;;;;;;;;;;;;:::;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;..;;;;;;;;;;;;;;;;;;;;;; :::.::;;;;;;;;;;;;.",
+ "::::::::::::::::::::::::::::::::::::::::::::::::::::::::;::::::::::::::::::::::::::::;;::::::::::.",
+ ".::...:::::::::...........:::..::.::::.::::::....:::..:.:::.....::.:...:....:::......:.::::::.::.."
+];
+const portraitPoints=[];
+portraitRows.forEach((row,y)=>[...row].forEach((ch,x)=>{
+ if(ch!==' ')portraitPoints.push({x,y,ch,tone:tones.indexOf(ch)/(tones.length-1)})
+}));
+function assignPortrait(){
+ const order=particles.slice().sort((a,b)=>a.rank[1]-b.rank[1]).slice(0,portraitPoints.length).sort((a,b)=>a.u-b.u);
+ const samples=portraitPoints.slice().sort((a,b)=>a.x-b.x);
+ for(let i=0;i<samples.length;i+=100){
+  const group=order.slice(i,i+100).sort((a,b)=>a.v-b.v);
+  samples.slice(i,i+100).sort((a,b)=>a.y-b.y).forEach((q,j)=>{
+   group[j].sample=q;group[j].code=chars.indexOf(q.ch)
+  })
+ }
+}
+function makePortrait(){
+ const step=Math.min(extent*1.81/364,(info.getBoundingClientRect().top-H*.1)*.92/364,W*.84/256);
+ for(const p of particles){
+  const q=p.sample;if(!q)continue;
+  p.target={x:W/2+(q.x*2.5-128)*step,y:center+(q.y*3.5-182)*step,
+   a:.16+.84*q.tone,size:step*(6.4+q.tone*.85),accent:false,portrait:true}
+ }
+}
+function seedField(){
+ if(particles.length)return;
+ const count=portraitPoints.length+1550;
+ for(let id=0;id<count;id++){
+  const u=(.5+id*.7548776662)%1,v=(.5+id*.569840291)%1;
+  const phase=rnd()*Math.PI*2,rank=names.map(()=>rnd()),x=8+u*(W-16),y=8+v*(H-16);
+  const size=4.5+6*rnd()**3,alpha=(.09+.19*rnd())*Math.min(1,W*H/1300000+.18),green=+(rnd()<.075);
+  particles.push({id,u,v,phase,rank,code:Math.floor(rnd()*19),lag:rnd()*.16,
+   bgSize:size,bgAlpha:alpha,bgGreen:green,size,alpha,green,x,y,cx:x,cy:y,
+   vx:0,vy:0,ox:0,oy:0,shape:0,bend:range(),target:null})
+ }
+ assignPortrait()
+}
+function rebuild(explode=false){
+ const first=startTime===undefined;
+ blast=explode;startTime=performance.now();
+ const pts=targets(),n=Math.min(pts.length,Math.floor(particles.length*.79));
+ const shift=names.indexOf(current);
+ // Overlapping groups let some glyphs change roles and others stay in the field.
+ const ordered=particles.slice().sort((a,b)=>a.rank[shift]-b.rank[shift]);
+ const chosen=ordered.slice(0,n).sort((a,b)=>a.u-b.u);
+ pts.sort((a,b)=>a.x-b.x);
+ for(const p of particles){
+  p.sx=p.x;p.sy=p.y;p.sa=p.alpha;p.ss=p.size;p.sg=p.green;p.sf=p.shape;
+  p.target=null;p.delay=p.lag+(first?.25:0)
+ }
+ // Match by horizontal strips, then height, for readable paths with fewer crossings.
+ const strip=Math.max(1,Math.round(Math.sqrt(n)*1.6));
+ for(let k=0;k<n;k+=strip){
+  const group=chosen.slice(k,k+strip).sort((a,b)=>a.v-b.v);
+  const slots=group.map((_,j)=>pts[Math.floor((k+j)*pts.length/n)]).sort((a,b)=>a.y-b.y);
+  group.forEach((p,j)=>p.target=slots[j])
+ }
+ if(current==='about')makePortrait();
+ draw(startTime,true)
+}
+// Tap a glyph to follow its identity. A second tap clears the marker.
+el('screen').addEventListener('click',e=>{
+ if(simple||e.target.closest('button,a,input,form,nav,article,header,footer'))return;
+ trail=[];
+ if(tracked){tracked=null}else{
+  let best=Infinity;
+  for(const p of particles){
+   const distance=Math.min(Math.hypot(p.cx-e.clientX,p.cy-e.clientY),Math.hypot(p.x-e.clientX,p.y-e.clientY));
+   if(distance<best){best=distance;tracked=p}
+  }
+ }
+ draw(performance.now(),true)
+});
+function drawTracker(){
+ if(!tracked)return;
+ const {cx:x,cy:y,code}=tracked;
+ if(!paused){trail.push([x,y]);if(trail.length>16)trail.shift()}
+ ctx.save();ctx.globalAlpha=1;ctx.strokeStyle='#89ffaf';ctx.lineWidth=1;
+ for(let i=1;i<trail.length;i++){
+  ctx.globalAlpha=.72*i/trail.length;ctx.beginPath();ctx.moveTo(...trail[i-1]);ctx.lineTo(...trail[i]);ctx.stroke()
+ }
+ ctx.globalAlpha=.95;ctx.beginPath();ctx.arc(x,y,11,0,Math.PI*2);ctx.stroke();
+ ctx.globalCompositeOperation='source-over';ctx.fillStyle='#06110a';ctx.fill();glyph(x,y,22,code,true,1);ctx.restore()
+}
+// Sample a walking silhouette into a small bank of ASCII poses.
+const poses=[],catMask=document.createElement('canvas'),pen=catMask.getContext('2d',{willReadFrequently:true});
+catMask.width=136;catMask.height=84;
+function catPose(frame){
+if(poses[frame])return poses[frame];
+let t=frame*Math.PI/16,bob=1.6*Math.cos(2*t),sway=6*Math.sin(t);
+pen.clearRect(0,0,136,84);pen.lineCap='round';pen.lineJoin='round';
+function stroke(d,width){pen.lineWidth=width;pen.stroke(new Path2D(d))}
+function leg(x,offset,back){
+let q=(frame/32+offset)%1,lift=Math.max(0,Math.sin((q-.58)*Math.PI/.42)),foot=x+(q<.58?14-28*q/.58:-14*Math.cos((q-.58)*Math.PI/.42)),y=78-lift*10;
+let joint=x+(foot-x)*.55+(back?-6:3);
+stroke('M'+x+' '+(47+bob)+' L'+(x+(back?5:-3))+' '+(56+bob)+' L'+joint+' '+(66-lift*6)+' L'+foot+' '+y+' h5',7)
+}
+pen.fillStyle=pen.strokeStyle='#888';leg(48,.5,true);leg(90,.32,false);
+pen.fillStyle=pen.strokeStyle='#fff';leg(48,0,true);leg(90,.82,false);
+pen.save();pen.translate(0,bob);
+stroke('M45 35 C15 39 30 3 '+(13+sway)+' 8 Q'+(6+sway)+' 9 '+(7+sway)+' 17',8);
+pen.fill(new Path2D('M33 44 Q30 22 54 26 C69 28 84 32 96 24 L96 8 L108 18 L119 10 L120 25 L128 32 L123 38 L108 40 Q102 43 99 53 Q92 61 81 55 Q68 50 54 57 Q35 62 33 44Z'));
+pen.clearRect(111,24,7,6);pen.restore();
+const data=pen.getImageData(0,0,136,84).data,points=[];
+for(let y=1;y<84;y+=3)for(let x=1;x<136;x+=3){
+let idx=(y*136+x)*4;if(data[idx+3]<100)continue;
+points.push([x,y,(x*17+y*7)%chars.length,data[idx]/255*(.72+.28*rnd())])
+}
+return poses[frame]={points,bob}
+}
+// Each occupied screen cell owns a single glyph. The cat walks through
+// the cells, recruiting new glyphs at its leading edge and shedding old ones.
+const pet=el('pet'),cells=new Map(),sparks=[],hearts=[];
+let hoverUntil=0,walk=0,stride=0,previousTime=0,petUntil=0,stroke=0,held=false,lastHeart=-1,restTimer,cellFrame=0;
+function affection(){
+ const now=performance.now();
+ petUntil=now+1950;pet.classList.add('happy');el('purr').textContent='The cat is purring.';
+ if(walk-lastHeart>.28){hearts.push({birth:walk,offset:range()*9});lastHeart=walk}
+ clearTimeout(restTimer);
+ restTimer=setTimeout(()=>{pet.classList.remove('happy');el('purr').textContent='';if(paused){hearts.length=0;draw(performance.now(),true)}},1960);
+ if(paused)draw(now,true)
+}
+pet.onpointerenter=()=>{hoverUntil=performance.now()+900};pet.onpointerdown=e=>{e.preventDefault();pet.setPointerCapture(e.pointerId);held=true;affection()};
+pet.onpointerup=pet.onpointercancel=()=>{held=false;stroke=0};
+pet.onpointermove=e=>{stroke+=Math.hypot(e.movementX,e.movementY);if(stroke>12){stroke=0;affection()}};
+pet.onpointerleave=()=>{stroke=0};
+pet.onclick=e=>{if(!e.detail)affection()};
+function drawCat(){
+ const narrow=W<=650,scale=Math.min(1.05,narrow?H*.00094:H*.00123,W/680),width=136*scale;
+ const left=narrow?5:W*.027+Math.max(165,W*.138),right=narrow?W-5:W*.973-Math.max(94,W*.081);
+ const happy=performance.now()<petUntil,delta=walk-previousTime;previousTime=walk;
+ if(!happy&&!held&&!pet.matches(':focus-visible')&&performance.now()>hoverUntil)stride+=delta;
+ const span=Math.max(1,right-left-width),travel=(span*.16+stride*48*scale)%(2*span),forward=travel<span,dir=forward?1:-1;
+ const x=left+(forward?travel:2*span-travel),ground=narrow?H*.984-21:H*.976;
+ const rectHeight=Math.max(44,84*scale);
+ pet.style.cssText='width:'+width+'px;height:'+rectHeight+'px;left:'+x+'px;top:'+(ground-rectHeight)+'px';
+ const pose=catPose(Math.floor(stride*32)%32),origin=(x+(forward?0:width))/scale;
+ const lean=happy?3+2*Math.sin(walk*9):0;
+ ctx.save();ctx.translate(0,ground-82*scale);ctx.scale(scale,scale);
+ cellFrame++;
+ for(const [px,py,c,a] of pose.points){
+  const tail=happy&&px<32?Math.sin(walk*7+py*.05)*(32-px)*.35:0;
+  const col=Math.round((origin+dir*(px+tail))/3),row=Math.round((py-lean*Math.max(0,(px-75)/50))/3);
+  const key=col*64+row;
+  let q=cells.get(key);
+  if(!q){
+   q={x:col*3,y:row*3,code:Math.floor(rnd()*chars.length),birth:walk-(cellFrame===1?.3:0),dx:dir*(4+rnd()*14),dy:range()*12,green:rnd()<.075};
+   cells.set(key,q)
+  }
+  q.live=cellFrame;q.a=a
+ }
+ for(const [key,q] of cells){
+  if(q.live!==cellFrame){
+   if(rnd()<.41)sparks.push({...q,birth:walk,dx:-dir*(6+rnd()*36),dy:-4-rnd()*23,life:.32+rnd()*.69});
+   cells.delete(key);continue
+  }
+  const u=Math.max(0,1-(walk-q.birth)/.12),off=u**3;
+  glyph(q.x+q.dx*off,q.y+q.dy*off,6.9,q.code,q.green||u>.65,q.a*(1-.79*u))
+ }
+ for(let i=sparks.length-1;i>=0;i--){
+  const q=sparks[i],u=(walk-q.birth)/q.life;
+  if(u>=1){sparks.splice(i,1);continue}
+  glyph(q.x+u*q.dx,q.y+u*q.dy+Math.sin(u*5)*2,6-u*3,q.code,q.green,.67*(1-u)**1.65)
+ }
+ const eye=origin+dir*114,ey=27+pose.bob-lean*.8;
+ ctx.globalAlpha=1;ctx.fillStyle='#78ffab';ctx.fillRect(eye-3,ey-1,6,happy?1.6:4);
+ if(happy){ctx.fillRect(eye-4,ey,2,2);ctx.fillRect(eye+2,ey,2,2)}
+ for(let i=hearts.length-1;i>=0;i--){
+  const heart=hearts[i],u=(walk-heart.birth)/1.35;
+  if(u>=1){hearts.splice(i,1);continue}
+  const cx=eye-dir*(9+u*18)+heart.offset,cy=6-u*29;
+  ['0110110','1111111','1111111','0111110','0011100','0001000'].forEach((line,j)=>{
+   for(let k=0;k<7;k++)if(line[k]==='1')glyph(cx+(k-3)*3,cy+(j-3)*3,7,(j+k)%3,true,Math.min(1,2*(1-u)))
+  })
+ }
+ ctx.restore()
+}
+function resize(){cells.clear();sparks.length=0;cellFrame=0;W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,2);canvas.width=W*dpr;canvas.height=H*dpr;canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);seedField();if(!simple)rebuild()}
+function glyph(x,y,sz,c,b,a){ctx.globalAlpha=Math.min(1,Math.max(0,a));ctx.drawImage(sprite,c*40,b?40:0,40,40,x-sz/2,y-sz/2,sz,sz)}
+function draw(now,force){
+if(simple||(!force&&(paused||now-lastFrame<15)))return;
+if(!paused)walk+=Math.min(.06,Math.max(0,now-lastFrame)*.001);let dt=Math.max(0,Math.min(2.5,(now-lastFrame)/16.67));lastFrame=now;let time=walk,age=paused?10:Math.max(0,(now-startTime)*.001);
+ctx.clearRect(0,0,W,H);ctx.globalAlpha=1;
+let glow=ctx.createRadialGradient(W/2,center,0,W/2,center,W*.56);glow.addColorStop(0,'#131413');glow.addColorStop(1,'#050505');ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
+ctx.globalCompositeOperation='lighter';ctx.fillStyle='#c6cec8';
+for(const p of particles){
+ const j=p.phase,t=p.target,theta=j+time*.41;
+ const bx=8+p.u*(W-16)+Math.sin(theta)*7,by=8+p.v*(H-16)+Math.cos(theta*1.5)*7;
+ const r=Math.max(0,Math.min(1,(age-p.delay)/(blast?1.85:1.48))),u=r*r*(3-2*r);
+ const amp=t?.portrait?.045:1;const tx=t?t.x+Math.sin(time+j)*.58*amp:bx,ty=t?t.y+Math.cos(time*1.4+j)*.76*amp:by;
+ const active=Math.max(p.sf,t?1:0);
+ const arc=Math.sin(u*Math.PI)*active;
+ const bend=arc*p.bend*(blast?.46:.084);
+ let x=p.sx+(tx-p.sx)*u-(ty-p.sy)*bend,y=p.sy+(ty-p.sy)*u+(tx-p.sx)*bend;
+ if(blast&&arc){x+=(bx-x)*arc;y+=(by-y)*arc}
+ p.x=x=Math.max(2,Math.min(W-2,x));p.y=y=Math.max(2,Math.min(H-2,y));
+ p.shape=p.sf+((t?1:0)-p.sf)*u;
+ p.size=p.ss+((t?t.size:p.bgSize)-p.ss)*u;
+ p.alpha=p.sa+((t?t.a:p.bgAlpha)-p.sa)*u;
+ p.green=p.sg+((t?+t.accent:p.bgGreen)-p.sg)*u;
+let dx=x-pointer.x,dy=y-pointer.y,rad=Math.min(57,W*.09)*(t?.portrait?.55:1),dist=Math.sqrt(dx*dx+dy*dy)+.01;
+let push=paused?0:p.shape*Math.max(0,1-dist/rad)**2*rad*1.34;
+p.vx=(p.vx+(push*dx/dist-p.ox)*.085*dt)*(.74**dt);p.vy=(p.vy+(push*dy/dist-p.oy)*.085*dt)*(.74**dt);p.ox+=p.vx*dt;p.oy+=p.vy*dt;
+p.cx=x+(paused?0:p.ox);p.cy=y+(paused?0:p.oy);
+const a=p.alpha*(t?.portrait?.985+.015*Math.sin(time+j):.87+.13*Math.sin(time*2.7+j));
+if(p.green<1)glyph(p.cx,p.cy,p.size,p.code,false,a*(1-p.green));
+if(p.green>0)glyph(p.cx,p.cy,p.size,p.code,true,a*p.green)
+}
+drawTracker();
+drawCat();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'
+}
+function loop(t){draw(t,false);requestAnimationFrame(loop)}
+info.innerHTML='<h1><span class="sr">Parv Ghai, </span>Cloud Engineer</h1>';resize();window.addEventListener('resize',resize);requestAnimationFrame(loop);
+</script></html>
