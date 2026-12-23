@@ -37,7 +37,7 @@ body.detail main{bottom:max(13.6%,66px)}
 const $=q=>document.querySelector(q),el=k=>$('#'+k),cmd=el('cmd'),info=el('info'),statusBox=el('status'),canvas=$('canvas'),ctx=canvas.getContext('2d');
 const project=(slug,title)=>'<a target="_blank" rel="noopener" href="https://github.com/parvghai/'+slug+'">'+title+' ↗</a>';
 const sections={
-about:['About me','I’m Parv Ghai, a cloud engineer based in Jaipur, India. I build backend services, automate infrastructure with Python and experiment with local AI.'],
+about:['About me','I’m Parv Ghai, a cloud engineer. I build backend services, automate infrastructure with Python and experiment with local AI.'],
 skills:['Skills','Python · Java · JavaScript · Flask · Spring Boot<br>Docker · Kubernetes · Google Cloud · REST APIs<br>SQLite · MongoDB · MySQL'],
 projects:['Projects',project('Chat-IDE','Chat IDE')+' · A Python IDE for Windows<br>'+project('Vinyl_studio','Vinyl Studio')+' · AI music and MIDI composition<br>'+project('ollama-simple-ui','Ollama UI')+' · Local chat with Flask'],
 experience:['Experience','Oracle Health · Cloud Engineer Intern · 2024–present<br>Windows, Citrix, monitoring and Python automation.<br>Gaming on Phone · Content Creator · 2020–2024'],
@@ -46,7 +46,7 @@ contact:['Contact','<a href="mailto:ghaiparv@gmail.com">ghaiparv@gmail.com ↗</
 const names=['home',...Object.keys(sections)],article=k=>'<article><h2>'+sections[k][0]+'</h2><p>'+sections[k][1]+'</p></article>';
 el('classic').innerHTML='<h1>Parv Ghai · Cloud Engineer</h1>'+names.slice(1).map(article).join('');
 for(const k of names.slice(1)){let b=document.createElement('button');b.textContent=k;b.onclick=()=>go(k);$('nav').append(b)}
-let current='home',simple=false,paused=new URLSearchParams(location.search).get('motion')!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+let current='home',simple=false,paused=new URLSearchParams(location.search).get('motion')==='off';
 
 
 function go(k,explode=false){
