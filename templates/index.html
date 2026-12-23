@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Parv Ghai — Cloud Engineer</title>
+<title>Parv Ghai — MSc Artificial Intelligence Student | Python Developer | Technical Working Student</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#050505;color:#f3f4f3;font:clamp(14px,1.22vw,19px)/1.5 Consolas,'Courier New',monospace;overflow:hidden}button,input,a{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:none}button,a{cursor:pointer;transition:color .2s,text-shadow .2s}button:hover,a:hover,.on{color:#a0f2bd;text-shadow:0 0 12px #71efad60}button:focus-visible,a:focus-visible{outline:1px solid #a0f2bd;outline-offset:4px}canvas{position:absolute;inset:0;pointer-events:none}#screen{height:100vh;height:100dvh;position:relative;isolation:isolate;overflow:hidden}header,footer{position:absolute;left:2.7%;right:2.7%;display:flex;justify-content:space-between;align-items:center;z-index:3;letter-spacing:.03em}header{top:3.1%}footer{bottom:3.1%;font-size:.89em}header div{display:flex;align-items:center;gap:1em;color:#919591}#brand{letter-spacing:.06em}#brand:after{content:'';display:inline-block;background:#9bffbc;box-shadow:0 0 10px #60ed98;width:5px;height:5px;border-radius:50%;margin:0 0 3px 11px}header .on{color:white;text-shadow:none}#next{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}main{position:absolute;left:50%;transform:translateX(-50%);bottom:15%;width:min(740px,59%)}h1,h2,p{margin:0}h1{text-align:center;font-size:clamp(20px,1.8vw,33px);font-weight:400;letter-spacing:.17em;text-shadow:0 0 17px #d9ffde33}#info{margin-bottom:clamp(22px,5vh,65px);text-align:center}form{display:flex;align-items:center;border-bottom:1px solid #747874;padding:.65em 0;gap:.85em}form:focus-within{border-color:#8beba7}label{color:#90e8ac;cursor:text}input{min-width:0;flex:1;outline:none;caret-color:#a5f8be}input::placeholder{color:#b1b5b2}#send{color:#909690;font-size:1.12em}nav{display:flex;justify-content:space-between;gap:.3em;padding-top:1em}nav button{padding:.15em .35em}#status{position:absolute;top:104%;width:100%;text-align:center;color:#c2d8ca;font-size:.86em}h2{letter-spacing:.09em;font-size:1.38em;font-weight:400;margin-bottom:.5em}p{color:#d3d6d4;line-height:1.65}article a{color:#a8e6ba}article a:hover{text-decoration:underline}article a+ a{margin-left:1em}body.detail main{bottom:12%}body.detail #info{margin-bottom:2.6vh;font-size:.94em;max-height:37dvh;overflow:auto;scrollbar-width:thin}article+article{margin-top:2em}#classic{position:absolute;inset:11% 0 10%;padding:0 max(6vw,(100vw - 750px)/2) 6vh;overflow:auto;scrollbar-width:thin}#classic h1{text-align:left;margin-bottom:1.5em}#classic h2{color:#f1f3f1}#classic article{border-top:1px solid #303330;padding-top:1em}body.simple canvas,body.simple main,body.simple #motion,body.simple #next{display:none}#motion{font-size:.85em;min-width:1.6em;color:#a7b0aa}.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 @media(max-width:850px){main{width:83%}header,footer{left:5%;right:5%}}
@@ -23,6 +23,17 @@ body.detail main{bottom:max(13.6%,66px)}
 }
 @media(min-width:651px) and (max-aspect-ratio:86/100){main{bottom:18%}}
 @media(max-height:820px){ #pet:hover:after,#pet:focus-visible:after{display:none}}
+h1.role{font-size:clamp(17px,1.52vw,24px);letter-spacing:.045em}
+.role small{display:block;color:#a8e6ba;font-size:.73em;letter-spacing:.035em;margin-top:.35em}
+#classic .role{margin-bottom:1.75em}#classic h1{margin-bottom:.5em}
+.entry h3{margin:0 0 .22em;color:#dff8e6;font-weight:normal;font-size:1.03em}
+.entry time{display:block;font-size:.84em;color:#aab5ae;margin-bottom:.3em}
+#classic .entry+.entry{margin-top:1.35em}
+.pager{display:flex;align-items:center;justify-content:center;gap:1em;margin-bottom:.35em;position:sticky;top:0;background:#0a0a0af5;z-index:1}
+.pager h2{margin:0;font-size:1.16em}.pager span{font-size:.82em;color:#a8e6ba}
+.pager button{color:#a8e6ba;min-width:40px;min-height:34px;font-size:1.3em}
+@media(max-width:650px){h1.role{font-size:16px;letter-spacing:0}.role small{font-size:12px;letter-spacing:0}.pager{gap:.4em}.entry p{line-height:1.44}}
+@media(max-height:500px){.pager{position:static}h1.role{font-size:14px}}
 </style>
 <div id="screen">
 <canvas aria-hidden="true"></canvas>
@@ -36,15 +47,51 @@ body.detail main{bottom:max(13.6%,66px)}
 <script>
 const $=q=>document.querySelector(q),el=k=>$('#'+k),cmd=el('cmd'),info=el('info'),statusBox=el('status'),canvas=$('canvas'),ctx=canvas.getContext('2d');
 const project=(slug,title)=>'<a target="_blank" rel="noopener" href="https://github.com/parvghai/'+slug+'">'+title+' ↗</a>';
+const role='MSc Artificial Intelligence Student<small>Python Developer · Technical Working Student</small>';
+const homeTitle='<h1 class="role"><span class="sr">Parv Ghai, </span>'+role+'</h1>';
+const entries={
+ skills:[
+ ['Programming','Python, Java, JavaScript, C, C#, SQL, HTML and CSS.'],
+ ['AI & machine learning','PyTorch, TensorFlow, scikit-learn, Transformers, LSTM, NLP, generative AI and Fairlearn.'],
+ ['Data & visualisation','NumPy, pandas and Matplotlib.'],
+ ['Web development','Flask, Django (basics), Spring Boot, Node.js and React.'],
+ ['Development tools','Git, GitHub, Docker, Kubernetes, Linux, Jupyter Notebook, Ollama, VS Code and Unreal Engine.'],
+ ['Databases & cloud','MySQL, MongoDB, SQLite, AWS EC2 and S3, and Google Cloud App Engine.'],
+ ['Software engineering','REST APIs, microservices, OOP, MVC, SDLC, Agile, Scrum, CI/CD, Postman and Jira.']],
+ projects:[
+ [project('Vinyl_studio','Co-Creative Music Generation'),'I trained a four-layer LSTM on MIDI data to help people compose with AI. It reached 78.3% pitch accuracy on held-out data.'],
+ ['AI Chatbot Interface','I built a Python interface that uses a language model to answer questions about the file system.'],
+ ['Dynamic CV Generator','I built a Flask app that lets users design and download their CVs.'],
+ ['Malware Testing Simulator','I built a sandboxed Python framework for testing threat detection.'],
+ ['Music Media Player','I created a responsive player with custom playback controls using HTML, CSS and JavaScript.']],
+ experience:[
+ ['Junior Developer Lead Intern · Design Factory','I built ERP modules with Flask and Django and improved API performance by 30%. I also designed MySQL schemas and deployed with Docker and AWS.','Jan – Apr 2025'],
+ ['Software Development Intern · Eleve','I updated internal tools, automated backend tasks with Python and reviewed code with my team.','Jun 2024'],
+ ['Freelance Typist & Content Creator · Gaming on Phone','I wrote over 50 gaming articles and managed WordPress layouts, SEO metadata and web analytics.','2020 – 2024'],
+ ['MERN Stack Developer Intern · Brain-O-Vision','I built responsive React interfaces and connected them to REST APIs using MongoDB, Express and Node.js.','Oct – Nov 2022']]
+};
 const sections={
-about:['About me','I’m Parv Ghai, a cloud engineer. I build backend services, automate infrastructure with Python and experiment with local AI.'],
-skills:['Skills','Python · Java · JavaScript · Flask · Spring Boot<br>Docker · Kubernetes · Google Cloud · REST APIs<br>SQLite · MongoDB · MySQL'],
-projects:['Projects',project('Chat-IDE','Chat IDE')+' · A Python IDE for Windows<br>'+project('Vinyl_studio','Vinyl Studio')+' · AI music and MIDI composition<br>'+project('ollama-simple-ui','Ollama UI')+' · Local chat with Flask'],
-experience:['Experience','Oracle Health · Cloud Engineer Intern · 2024–present<br>Windows, Citrix, monitoring and Python automation.<br>Gaming on Phone · Content Creator · 2020–2024'],
+about:['About me','I’m Parv Ghai, a Python developer pursuing an MSc in Artificial Intelligence at Leiden University. I build backend services and REST APIs, and I’ve trained a model to compose music from MIDI. I’m looking for a flexible technical working student role in software development or applied AI.'],
+skills:['Skills'],projects:['Projects'],experience:['Experience'],
 resume:['Résumé','<a href="/static/resume/Parv_Ghai_Resume.pdf" target="_blank" rel="noopener">View PDF ↗</a><a href="/static/resume/Parv_Ghai_Resume.pdf" download>Download PDF ↓</a>'],
 contact:['Contact','<a href="mailto:ghaiparv@gmail.com">ghaiparv@gmail.com ↗</a> <a href="tel:+917878820213">+91 78788 20213 ↗</a>']};
-const names=['home',...Object.keys(sections)],article=k=>'<article><h2>'+sections[k][0]+'</h2><p>'+sections[k][1]+'</p></article>';
-el('classic').innerHTML='<h1>Parv Ghai · Cloud Engineer</h1>'+names.slice(1).map(article).join('');
+const names=['home',...Object.keys(sections)];
+const entry=([title,text,date])=>'<div class="entry"><h3>'+title+'</h3>'+(date?'<time>'+date+'</time>':'')+'<p>'+text+'</p></div>';
+function article(k,page=null){
+ const [title,text]=sections[k],list=entries[k];
+ if(list&&page!==null)return '<article><div class="pager"><button data-dir="-1" aria-label="Previous entry">←</button><h2>'+title+'</h2><span>'+(page+1)+' / '+list.length+'</span><button data-dir="1" aria-label="Next entry">→</button></div>'+entry(list[page])+'</article>';
+ return '<article><h2>'+title+'</h2>'+(list?list.map(entry).join(''):'<p>'+text+'</p>')+'</article>'
+}
+let page=0;
+info.addEventListener('click',e=>{
+ const button=e.target.closest('button[data-dir]');if(!button)return;
+ const count=entries[current].length;
+ page=(page+Number(button.dataset.dir)+count)%count;
+ info.querySelector('.entry').outerHTML=entry(entries[current][page]);
+ info.querySelector('.pager span').textContent=(page+1)+' / '+count;
+ info.scrollTop=0;rebuild()
+});
+el('classic').innerHTML='<h1>Parv Ghai</h1><div class="role">'+role+'</div>'+names.slice(1).map(k=>article(k)).join('');
 for(const k of names.slice(1)){let b=document.createElement('button');b.textContent=k;b.onclick=()=>go(k);$('nav').append(b)}
 let current='home',simple=false,paused=new URLSearchParams(location.search).get('motion')==='off';
 
@@ -52,7 +99,7 @@ let current='home',simple=false,paused=new URLSearchParams(location.search).get(
 function go(k,explode=false){
 simple=k==='classic';document.body.classList.toggle('simple',simple);el('classic').hidden=!simple;el('mode').classList.toggle('on',simple);el('terminal').classList.toggle('on',!simple);statusBox.textContent='';cmd.value='';
 if(simple){el('classic').scrollTop=0;return}
-current=k;document.body.classList.toggle('detail',k!=='home');info.innerHTML=k==='home'?'<h1><span class="sr">Parv Ghai, </span>Cloud Engineer</h1>':article(k);info.scrollTop=0;
+current=k;page=0;document.body.classList.toggle('detail',k!=='home');info.innerHTML=k==='home'?homeTitle:article(k,page);info.scrollTop=0;
 for(let b of $('nav').children)b.classList.toggle('on',b.textContent===k);
 el('next').textContent=k==='home'?'↓ Scroll to explore':k==='contact'?'↑ Back to start':'↓ '+names[names.indexOf(k)+1];
 rebuild(explode);if(!paused)info.animate([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:420})}
@@ -463,5 +510,5 @@ drawTracker();
 drawCat();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'
 }
 function loop(t){draw(t,false);requestAnimationFrame(loop)}
-info.innerHTML='<h1><span class="sr">Parv Ghai, </span>Cloud Engineer</h1>';resize();window.addEventListener('resize',resize);requestAnimationFrame(loop);
+info.innerHTML=homeTitle;resize();window.addEventListener('resize',resize);requestAnimationFrame(loop);
 </script></html>
